@@ -1,0 +1,10 @@
+<div class="adv-block">
+    <h3>Advertising</h3>
+    <div class="adv-block-data">
+        {% for adv in advs %}
+        <div class="adv-block__content">
+            <img src="{{ adv.image_url }}" alt="{{ adv.title }}">
+        </div>
+        {% endfor %}
+    </div>
+</div>

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<section class="main-block">
+  <div class="container-fluid">
+
+    <!-- LEFT COLUMN -->
+    <div class="news-block">
+      <h4>{{ post.title }}</h4>
+      <p class="mb-15">{{ post.created_at|date:"d.m.Y" }}</p>
+
+      <img src="{{ post.image_url }}" alt="" class="rounded-img">
+
+      <p class="mb-15">{{ post.content }}</p>
+      <a href="#">#{{ post.category.name }}</a>
+
+      <!-- RELATED POSTS -->
+      <h4 style="margin-top: 30px;">More news</h4>
+      <div class="hot-news-grid">
+        {% for p in related_posts %}
+          <a href="{% url 'read_news_page' pk=p.pk %}" class="hot-news__item"
+             style="background: linear-gradient(rgba(0,0,0,0.33), rgba(0,0,0,0.33)), url({{ p.image_url }}); background-size: cover;">
+            <h3>{{ p.title|truncatewords:7 }}</h3>
+            <span>{{ p.created_at|date:"d.m.Y" }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="adv-block">
+      <h3>Advertising</h3>
+      <div class="adv-block-data">
+        {% for adv in advs %}
+          <div class="adv-block__content">
+            <img src="{{ adv.image_url }}" alt="{{ adv.title }}">
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

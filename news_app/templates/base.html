@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static './css/style.css' %}">
+</head>
+
+<body>
+<header class="header">
+
+    <div class="primary-header">
+        <div class="container">
+            <nav>
+                <a href="{% url 'home_page' %}">Home</a>
+                <a href="{% url 'about_page' %}">About</a>
+                <a href="{% url 'faq_page' %}">FAQ</a>
+                <a href="{% url 'contact_page' %}">Contact us</a>
+            </nav>
+
+            <nav>
+                <a href="#"><img src="{% static './img/threads.svg' %}" alt="threads"></a>
+                <a href="#"><img src="{% static './img/telegramm.svg' %}" alt="telegram"></a>
+                <a href="#"><img src="{% static './img/inst.svg' %}" alt="instagram"></a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="secondary-header">
+        <div class="container">
+            <div class="container-fluid">
+                <a href="{% url 'admin:index' %}">
+                    <img src="{% static './img/user.svg' %}" alt="user">
+                    <span>Login</span>
+                </a>
+
+                <a href="{% url 'home_page' %}" class="logo">
+                    <img src="{% static './img/QAZNEWS.svg' %}" alt="logo">
+                </a>
+
+                <a href="#">
+                    <img src="{% static './img/phone.svg' %}" alt="phone">
+                    <span>+7 777 123 45 67</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="third-header">
+        <div class="container">
+            <div class="container-fluid">
+
+                <!-- Burger (виден только на мобилке) -->
+                <button class="burger" type="button" aria-label="Open menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <!-- Desktop menu -->
+                <nav class="desktop-nav">
+                    <a href="{% url 'all_news' %}">All news</a>
+                    {% for category in categories %}
+                        <a href="{% url 'news_by_category' pk=category.pk %}">{{ category.name }}</a>
+                    {% endfor %}
+                </nav>
+
+                <a class="desktop-search" href="{% url 'search_page' %}">
+                    <img src="{% static './img/search.svg' %}" alt="search">
+                    <span>Search</span>
+                </a>
+
+                <!-- Mobile menu (открывается бургером) -->
+                <div class="mobile-menu" id="mobileMenu">
+                    <nav class="menu-links">
+                        <a href="{% url 'all_news' %}">All news</a>
+                        {% for category in categories %}
+                            <a href="{% url 'news_by_category' pk=category.pk %}">{{ category.name }}</a>
+                        {% endfor %}
+                    </nav>
+
+                    <a class="menu-search" href="{% url 'search_page' %}">
+                        <img src="{% static './img/search.svg' %}" alt="search">
+                        <span>Search</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</header>
+
+<main class="container">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <a href="{% url 'home_page' %}">
+            <img src="{% static './img/QAZNEWS.svg' %}" alt="footer-logo">
+        </a>
+        <p>&copy; TOO Qaznews 2026, All rights reserved</p>
+    </div>
+</footer>
+
+<script src="{% static './js/burger.js' %}"></script>
+</body>
+</html>
